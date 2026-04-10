@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    section, .card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter';
+}
+
+body{
+    color:#fff;
+    background: linear-gradient(135deg, #000000, #1c1c1e, #2c2c2e);
+}
+
+/* NAV */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.5);
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+/* CARD GLASS */
+.card{
+    margin-top:30px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    width:300px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    margin-top:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:black;
+    cursor:pointer;
+}
+
+#resultado{
+    margin-top:15px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    padding:15px;
+    border-radius:50%;
+    color:white;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body onload="mostrarUsuario()">
+
+<header>
+    <div>iPhone World</div>
+
+    <div>
+        <span id="saludo"></span>
+        <button onclick="logout()">Salir</button>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Seguí tu reparación</h1>
+    <p>Ingresá tu número de orden</p>
+
+    <div class="card">
+        <input id="ordenCliente" placeholder="Ej: 1234">
+        <button onclick="buscarReparacion()">Buscar</button>
+        <p id="resultado"></p>
+    </div>
+</section>
+
+<a href="https://wa.me/549XXXXXXXXXX" class="whatsapp">💬</a>
+
+<script src="js/app.js"></script>
+<script>
+const elementos = document.querySelectorAll("section, .card");
+
+window.addEventListener("scroll", () => {
+    elementos.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+
+        if (top < window.innerHeight - 50) {
+            el.style.opacity = 1;
+            el.style.transform = "translateY(0)";
+        }
+    });
+});
+</script>
+</body>
+</html>

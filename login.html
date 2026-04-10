@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f5f5f7;
+}
+
+.box {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+}
+
+input {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button {
+    width:100%;
+    padding:10px;
+    background:black;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Login</h2>
+
+<input id="user" placeholder="Usuario">
+<input id="pass" type="password" placeholder="Contraseña">
+
+<button onclick="login()">Ingresar</button>
+
+<p onclick="registro()" style="cursor:pointer;color:blue;">
+Crear cuenta
+</p>
+</div>
+
+<!-- 🔥 IMPORTANTE: ruta correcta -->
+<script src="js/app.js"></script>
+
+<script>
+function registro(){
+    const user = prompt("Usuario:");
+    const pass = prompt("Contraseña:");
+
+    localStorage.setItem("userData", JSON.stringify({user, pass}));
+    alert("Cuenta creada correctamente");
+}
+
+function login(){
+    const user = document.getElementById("user").value;
+    const pass = document.getElementById("pass").value;
+
+    const data = JSON.parse(localStorage.getItem("userData"));
+
+    if(!data){
+        alert("No hay usuario registrado");
+        return;
+    }
+
+    if(user === data.user && pass === data.pass){
+        guardarSesion(user);
+        window.location.href = "./index.html";
+    } else {
+        alert("Usuario o contraseña incorrectos");
+    }
+}
+</script>
+
+</body>
+</html>
